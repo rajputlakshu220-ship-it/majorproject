@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Product</title>
+</head>
+<body>
+    <h1>Report Suspicious Product</h1>
+    <form action="/report" method="POST">
+        <label for="product_name">Product Name:</label><br>
+        <input type="text" id="product_name" name="product_name" required><br><br>
+
+        <label for="brand">Brand:</label><br>
+        <input type="text" id="brand" name="brand"><br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description"></textarea><br><br>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</body>
+</html>

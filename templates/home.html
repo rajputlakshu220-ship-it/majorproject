@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VerifyAI - Counterfeit Product Detection</title>
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        nav {
+            width: 100%;
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #3157d5;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: #3157d5;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+            min-height: 600px;
+            padding: 100px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(135deg, #eef3ff, #ffffff);
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-text h1 span {
+            color: #3157d5;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #5b6475;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #3157d5;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #2446b7;
+        }
+
+        .secondary {
+            background: white;
+            color: #3157d5;
+            border: 2px solid #3157d5;
+        }
+
+        .secondary:hover {
+            background: #eef3ff;
+        }
+
+        /* =========================
+           HERO CARD
+        ========================== */
+
+        .hero-card {
+            width: 360px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(49,87,213,0.15);
+            text-align: center;
+        }
+
+        .shield {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .hero-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #687386;
+        }
+
+        /* =========================
+           FEATURES
+        ========================== */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .feature-card .icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #687386;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           CHECK PRODUCT
+        ========================== */
+
+        #check {
+            background: #ffffff;
+        }
+
+        .check-container {
+            max-width: 800px;
+            margin: auto;
+            background: #f8faff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e1e6f0;
+        }
+
+        .upload-box {
+            border: 2px dashed #3157d5;
+            border-radius: 15px;
+            padding: 45px 20px;
+            text-align: center;
+            background: white;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .upload-box:hover {
+            background: #f5f8ff;
+        }
+
+        .upload-box .upload-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .upload-box p {
+            color: #687386;
+            margin-top: 8px;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        #imagePreview {
+            max-width: 250px;
+            max-height: 250px;
+            margin: 20px auto;
+            display: none;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd3e0;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .full-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           RESULT
+        ========================== */
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e1e6f0;
+        }
+
+        .result-status {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .suspicious {
+            color: #d97706;
+        }
+
+        .result-info {
+            margin-top: 15px;
+        }
+
+        .result-info li {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        /* =========================
+           REPORT SECTION
+        ========================== */
+
+        .report-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        /* =========================
+           ALTERNATIVES
+        ========================== */
+
+        #alternatives {
+            background: #eef3ff;
+        }
+
+        .alternative-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .alternative-results {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .alternative-card {
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #dde3ee;
+            border-radius: 10px;
+        }
+
+        .alternative-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .alternative-card p {
+            color: #667085;
+            margin-bottom: 5px;
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about p {
+            color: #687386;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            color: #cbd5e1;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 70px 5%;
+            }
+
+            .hero-text h1 {
+                font-size: 38px;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .check-container,
+            .report-container,
+            .alternative-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav>
+
+        <div class="logo">
+            🛡️ Verify<span>AI</span>
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#check">Check Product</a></li>
+            <li><a href="#report">Report</a></li>
+            <li><a href="#alternatives">Alternatives</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- =========================
+         HOME
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h1>
+                Detect Suspicious Products with
+                <span>AI</span>
+            </h1>
+
+            <p>
+                Upload a product image and get an AI-powered
+                assessment of visible packaging characteristics.
+                Report suspicious products and explore suitable
+                alternatives.
+            </p>
+
+            <div class="buttons">
+
+                <button class="btn primary"
+                        onclick="goToCheck()">
+                    🔍 Check Product
+                </button>
+
+                <button class="btn secondary"
+                        onclick="goToReport()">
+                    📢 Report Product
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="shield">
+                🛡️
+            </div>
+
+            <h3>
+                Product Verification
+            </h3>
+
+            <p>
+                AI-assisted analysis of product images
+                to identify potentially suspicious visual
+                characteristics.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>
+                What VerifyAI Does
+            </h2>
+
+            <p>
+                Three main features of our proposed system
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <div class="icon">🔍</div>
+
+                <h3>
+                    AI Detection
+                </h3>
+
+                <p>
+                    Analyse visible product packaging,
+                    labels, logos and other characteristics.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">📊</div>
+
+                <h3>
+                    Risk Tracking
+                </h3>
+
+                <p>
+                    Track repeated reports related to
+                    products, batches or sellers.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">🤖</div>
+
+                <h3>
+                    Smart Analysis
+                </h3>
+
+                <p>
+                    Show an explanation of why a product
+                    may have suspicious characteristics.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">🔄</div>
+
+                <h3>
+                    Alternatives
+                </h3>
+
+                <p>
+                    Find products with similar purposes
+                    based on user requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CHECK PRODUCT
+    ========================== -->
+
+    <section id="check">
+
+        <div class="section-title">
+
+            <h2>
+                🔍 Check Your Product
+            </h2>
+
+            <p>
+                Upload an image for a demonstration analysis.
+            </p>
+
+        </div>
+
+
+        <div class="check-container">
+
+            <div class="upload-box"
+                 onclick="document.getElementById('imageInput').click()">
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h3>
+                    Upload Product Image
+                </h3>
+
+                <p>
+                    Click here to select an image
+                </p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    onchange="previewImage(event)"
+                >
+
+                <img id="imagePreview">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Product Name
+                </label>
+
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Example: Face Cream"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Brand
+                </label>
+
+                <input
+                    type="text"
+                    id="brandName"
+                    placeholder="Example: Example Brand"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Category
+                </label>
+
+                <select id="category">
+
+                    <option value="cosmetic">
+                        Skincare / Cosmetic
+                    </option>
+
+                    <option value="medicine">
+                        Medicine
+                    </option>
+
+                    <option value="food">
+                        Food
+                    </option>
+
+                    <option value="electronics">
+                        Electronics
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                class="btn primary full-btn"
+                onclick="analyseProduct()">
+
+                🤖 Analyse Product
+
+            </button>
+
+
+            <!-- DEMO RESULT -->
+
+            <div id="result">
+
+                <h2>
+                    AI Analysis Result
+                </h2>
+
+                <div class="result-status suspicious">
+                    ⚠️ Suspicious
+                </div>
+
+                <p>
+                    This is a demonstration result.
+                    The real AI model will be connected
+                    in a later version.
+                </p>
+
+                <ul class="result-info">
+
+                    <li>
+                        ⚠️ Packaging characteristics may require verification.
+                    </li>
+
+                    <li>
+                        ⚠️ Label or printing details should be compared with
+                        an official product.
+                    </li>
+
+                    <li>
+                        ℹ️ Image-based analysis cannot confirm the actual
+                        contents of a product.
+                    </li>
+
+                </ul>
+
+                <br>
+
+                <button
+                    class="btn secondary"
+                    onclick="goToReport()">
+
+                    📢 Report This Product
+
+                </button>
+
+                <button
+                    class="btn primary"
+                    onclick="goToAlternatives()">
+
+                    🔄 Find Alternatives
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         REPORT PRODUCT
+    ========================== -->
+
+    <section id="report">
+
+        <div class="section-title">
+
+            <h2>
+                📢 Report Suspicious Product
+            </h2>
+
+            <p>
+                Help us identify recurring suspicious product reports.
+            </p>
+
+        </div>
+
+
+        <div class="report-container">
+
+            <div class="form-group">
+
+                <label>
+                    Product Name
+                </label>
+
+                <input
+                    type="text"
+                    id="reportProduct"
+                    placeholder="Enter product name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Brand
+                </label>
+
+                <input
+                    type="text"
+                    id="reportBrand"
+                    placeholder="Enter brand name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Batch Number (Optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="batchNumber"
+                    placeholder="Enter batch number"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Reason for Report
+                </label>
+
+                <textarea
+                    id="reportReason"
+                    placeholder="Describe what looks suspicious..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                class="btn primary full-btn"
+                onclick="submitReport()">
+
+                Submit Report
+                
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ALTERNATIVES
+    ========================== -->
+
+    <section id="alternatives">
+
+        <div class="section-title">
+
+            <h2>
+                🔄 Smart Alternative Finder
+            </h2>
+
+            <p>
+                Find products based on purpose and budget.
+            </p>
+
+        </div>
+
+
+        <div class="alternative-container">
+
+            <div class="form-group">
+
+                <label>
+                    Product / Purpose
+                </label>
+
+                <input
+                    type="text"
+                    id="alternativeProduct"
+                    placeholder="Example: Face Moisturizer"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Preferred Price Range
+                </label>
+
+                <select id="priceRange">
+
+                    <option value="low">
+                        Affordable
+                    </option>
+
+                    <option value="medium">
+                        Medium
+                    </option>
+
+                    <option value="premium">
+                        Premium
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                class="btn primary full-btn"
+                onclick="findAlternatives()">
+
+                🔎 Find Alternatives
+
+            </button>
+
+
+            <div
+                id="alternativeResults"
+                class="alternative-results">
+
+                <h3>
+                    Suggested Alternatives
+                </h3>
+
+                <br>
+
+                <div class="alternative-card">
+
+                    <h3>
+                        Alternative Product A
+                    </h3>
+
+                    <p>
+                        Similar purpose: Yes
+                    </p>
+
+                    <p>
+                        Price range: Affordable
+                    </p>
+
+                </div>
+
+
+                <div class="alternative-card">
+
+                    <h3>
+                        Alternative Product B
+                    </h3>
+
+                    <p>
+                        Similar purpose: Yes
+                    </p>
+
+                    <p>
+                        Price range: Medium
+                    </p>
+
+                </div>
+
+
+                <p style="margin-top:20px; color:#687386;">
+                    These are demonstration results.
+                    A real recommendation system will be
+                    connected later.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about">
+
+        <div class="about">
+
+            <div class="section-title">
+
+                <h2>
+                    About VerifyAI
+                </h2>
+
+            </div>
+
+            <p>
+                VerifyAI is a proposed AI-powered web application
+                designed to help consumers identify potentially
+                suspicious products. The system combines image-based
+                analysis, user reporting and smart alternative
+                discovery in one platform.
+            </p>
+
+            <br>
+
+            <p>
+                The system does not claim 100% authenticity based
+                only on an image. Its purpose is to provide an
+                additional source of information and encourage users
+                to verify products through reliable sources.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <h3>
+            🛡️ VerifyAI
+        </h3>
+
+        <p>
+            AI-Powered Counterfeit Product Detection
+        </p>
+
+        <p>
+            © 2026 VerifyAI. Prototype Project.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        function goToCheck() {
+
+            document
+                .getElementById("check")
+                .scrollIntoView();
+
+        }
+
+
+        function goToReport() {
+
+            document
+                .getElementById("report")
+                .scrollIntoView();
+
+        }
+
+
+        function goToAlternatives() {
+
+            document
+                .getElementById("alternatives")
+                .scrollIntoView();
+
+        }
+
+
+        /* =========================
+           IMAGE PREVIEW
+        ========================== */
+
+        function previewImage(event) {
+
+            const imageInput =
+                document.getElementById("imageInput");
+
+            const imagePreview =
+                document.getElementById("imagePreview");
+
+            if (imageInput.files.length > 0) {
+
+                const file =
+                    imageInput.files[0];
+
+                const imageURL =
+                    URL.createObjectURL(file);
+
+                imagePreview.src = imageURL;
+
+                imagePreview.style.display = "block";
+
+            }
+
+        }
+
+
+        /* =========================
+           DEMO AI ANALYSIS
+        ========================== */
+
+        function analyseProduct() {
+
+            const productName =
+                document.getElementById("productName").value;
+
+            const brandName =
+                document.getElementById("brandName").value;
+
+            const imageInput =
+                document.getElementById("imageInput");
+
+
+            if (imageInput.files.length === 0) {
+
+                alert("Please upload a product image first.");
+
+                return;
+
+            }
+
+
+            if (productName === "") {
+
+                alert("Please enter the product name.");
+
+                return;
+
+            }
+
+
+            const result =
+                document.getElementById("result");
+
+            result.style.display = "block";
+
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+
+            console.log(
+                "Product:",
+                productName
+            );
+
+            console.log(
+                "Brand:",
+                brandName
+            );
+
+        }
+
+
+        /* =========================
+           REPORT PRODUCT
+        ========================== */
+
+        async function submitReport() {
+
+            const product =
+                document.getElementById("reportProduct").value.trim();
+
+            const reason =
+                document.getElementById("reportReason").value.trim();
+
+
+            if (product === "") {
+
+                alert("Please enter the product name.");
+
+                return;
+
+            }
+
+
+            if (reason === "") {
+
+                alert("Please describe the reason for your report.");
+
+                return;
+
+            }
+
+
+            const brand =
+                document.getElementById("reportBrand").value.trim();
+
+            const batchNumber =
+                document.getElementById("batchNumber").value.trim();
+
+            try {
+                const response = await fetch("/report", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: new URLSearchParams({
+                        product_name: product,
+                        brand: brand,
+                        batch_number: batchNumber,
+                        description: reason
+                    })
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Report submission failed.");
+                }
+
+                alert(result.message);
+
+                document.getElementById("reportProduct").value = "";
+                document.getElementById("reportBrand").value = "";
+                document.getElementById("batchNumber").value = "";
+                document.getElementById("reportReason").value = "";
+            } catch (error) {
+                console.error("Could not submit report:", error);
+                alert("Could not save your report: " + error.message);
+            }
+
+        }
+
+
+        /* =========================
+           ALTERNATIVE FINDER
+        ========================== */
+
+        function findAlternatives() {
+
+            const product =
+                document.getElementById("alternativeProduct").value;
+
+            const results =
+                document.getElementById("alternativeResults");
+
+
+            if (product === "") {
+
+                alert("Please enter a product or purpose.");
+
+                return;
+
+            }
+
+
+            results.style.display = "block";
+
+
+            results.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
